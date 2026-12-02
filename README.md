@@ -12,8 +12,8 @@
   <img src="https://komarev.com/ghpvc/?username=11-NAFIS-11&label=Profile%20Views&color=f7b93e&style=flat" alt="profile views" />
   <img src="https://img.shields.io/github/followers/11-NAFIS-11?label=Followers&style=flat&color=f7b93e" alt="followers" />
   <!--STATS:START-->
-  <img src="https://img.shields.io/badge/Repositories-79%20(16%20public%20%2B%2063%20private)-f7b93e?style=flat" alt="total repositories" />
-  <img src="https://img.shields.io/badge/Contributions%20(last%20year)-1%2C113-f7b93e?style=flat" alt="contributions in the last year" />
+  <img src="https://img.shields.io/badge/Repositories-80%20(16%20public%20%2B%2064%20private)-f7b93e?style=flat" alt="total repositories" />
+  <img src="https://img.shields.io/badge/Contributions%20(last%20year)-1%2C115-f7b93e?style=flat" alt="contributions in the last year" />
   <!--STATS:END-->
 </p>
 
