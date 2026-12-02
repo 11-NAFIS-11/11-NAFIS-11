@@ -1,0 +1,62 @@
+name: Update profile stats
+
+# Recounts repositories and yearly contributions, then updates the badges in
+# README.md between <!--STATS:START--> and <!--STATS:END-->.
+on:
+  schedule:
+    - cron: "0 */6 * * *" # every 6 hours
+  workflow_dispatch: # "Run workflow" button
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Count repositories and contributions
+        env:
+          # Personal token that can see private repos (README of this repo explains how to create it).
+          GH_TOKEN: ${{ secrets.STATS_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN}" ]; then echo "::error::Add the STATS_TOKEN secret first"; exit 1; fi
+          pub=$(gh repo list "$OWNER" --limit 2000 --visibility public --json name --jq length)
+          priv=$(gh repo list "$OWNER" --limit 2000 --visibility private --json name --jq length)
+          contrib=$(gh api graphql -f query='query{viewer{contributionsCollection{contributionCalendar{totalContributions}}}}' \
+            --jq '.data.viewer.contributionsCollection.contributionCalendar.totalContributions')
+          total=$((pub + priv))
+          echo "public=$pub private=$priv total=$total contributions=$contrib"
+          {
+            echo "PUB=$pub"; echo "PRIV=$priv"; echo "TOTAL=$total"; echo "CONTRIB=$contrib"
+          } >> "$GITHUB_ENV"
+
+      - name: Update README badges
+        run: |
+          python3 - <<'PY'
+          import os, re
+          pub, priv, total, contrib = (os.environ[k] for k in ("PUB", "PRIV", "TOTAL", "CONTRIB"))
+          contrib_label = f"{int(contrib):,}".replace(",", "%2C")
+          block = (
+              "<!--STATS:START-->\n"
+              f'  <img src="https://img.shields.io/badge/Repositories-{total}%20({pub}%20public%20%2B%20{priv}%20private)-f7b93e?style=flat" alt="total repositories" />\n'
+              f'  <img src="https://img.shields.io/badge/Contributions%20(last%20year)-{contrib_label}-f7b93e?style=flat" alt="contributions in the last year" />\n'
+              "  <!--STATS:END-->"
+          )
+          text = open("README.md", encoding="utf-8").read()
+          new = re.sub(r"<!--STATS:START-->.*?<!--STATS:END-->", block, text, flags=re.S)
+          if new == text:
+              print("No change")
+          open("README.md", "w", encoding="utf-8").write(new)
+          PY
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then echo "Stats unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update profile stats"
+          git push
