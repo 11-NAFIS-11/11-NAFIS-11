@@ -104,6 +104,7 @@
 | [2HRS International](https://2hrsinternational.netlify.app/) | Fresh produce exporter, Bangladesh | Next.js · TypeScript · Tailwind |
 | [Direct Care](https://directcarekwt.com/) | Home medical services, Kuwait | Laravel · Bootstrap |
 | [Kuwait Fast AC Fix](https://kuwaitfastacfix.com/) | AC repair & installation, Kuwait | Laravel · Bootstrap |
+| [Tabassum Plumbing Kuwait](https://tabassumplumbingkuwait.com/) | Plumbing services, Kuwait (English & Arabic) | Laravel · Bootstrap |
 | [Kuwait Digital Expert](https://www.kuwaitdigitalexpert.com/) | Software & digital agency | Next.js · Tailwind |
 | [Sinbad International](https://sinbadinternationalco.com/) | Bilingual electronics store, Kuwait | Laravel · Livewire · Tailwind |
 | [Dod Alkhair](https://dodandalkhair.com/) | Online grocery, Kuwait | Laravel · Livewire · Tailwind |
